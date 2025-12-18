@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Number LLC | Software Development</title>
+    <meta name="description" content="No Number LLC is a California-based software development company specializing in mobile applications and digital solutions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a12;
+            --bg-secondary: #12121f;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.55);
+            --accent: #818cf8;
+            --accent-soft: rgba(129, 140, 248, 0.1);
+            --border: rgba(255, 255, 255, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background gradient effect */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(79, 70, 229, 0.06), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 50px;
+            text-align: center;
+        }
+
+        .company-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(40px, 10vw, 72px);
+            font-weight: 600;
+            letter-spacing: 4px;
+            line-height: 1;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .tagline {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            padding: 50px 0 60px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services {
+            padding: 50px 0 60px;
+        }
+
+        .services .section-label {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-item {
+            text-align: center;
+            padding: 20px 16px;
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .service-item h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 50px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact .section-label {
+            margin-bottom: 24px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            text-align: left;
+        }
+
+        .contact-item h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: color 0.2s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            animation: fadeIn 0.7s ease-out forwards;
+        }
+
+        .about {
+            animation: fadeIn 0.7s ease-out 0.1s forwards;
+            opacity: 0;
+        }
+
+        .services {
+            animation: fadeIn 0.7s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .contact {
+            animation: fadeIn 0.7s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 80px 0 40px;
+            }
+
+            .company-name {
+                letter-spacing: 2px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .service-item {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-align: left;
+                padding: 16px 0;
+            }
+
+            .service-icon {
+                margin-bottom: 0;
+                font-size: 24px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <div class="container">
+        <section class="hero">
+            <h1 class="company-name">NO NUMBER</h1>
+            <p class="tagline">A California-based software development company specializing in mobile applications and digital solutions.</p>
+        </section>
+
+        <section class="about">
+            <div class="section-label">About Us</div>
+            <p>We create thoughtfully designed applications that combine elegant interfaces with powerful functionality. Our focus is on building tools that help users manage and enhance their daily lives.</p>
+        </section>
+
+        <section class="services">
+            <div class="section-label">What We Do</div>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile Apps</h3>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">💻</div>
+                    <h3>Web Applications</h3>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🎨</div>
+                    <h3>UI/UX Design</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="section-label">Contact</div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Get in Touch</h4>
+                    <a href="mailto:mher@nonumberforever.com">mher@nonumberforever.com</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Headquarters</h4>
+                    <p>7121 Jumilla Ave<br>Winnetka, CA 91306</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 NO NUMBER LLC · California</p>
+        </footer>
+    </div>
+</body>
+</html>
