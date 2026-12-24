@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No Number LLC, makers of LiveWire and Crucible</title>
 <meta name="description" content="No Number LLC is an independent software company in California. We make LiveWire, an app for meeting people nearby, and Crucible, a precious metals portfolio tracker.">
-<meta name="theme-color" content="#e6ebf1">
+<meta name="theme-color" content="#0c1729">
 <link rel="canonical" href="https://www.nonumberforever.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,19 +19,19 @@
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --silver:#e6ebf1; --navy:#0c1729; --cyan:#5ffbfb; --blue:#1d85f1; --green:#00e48a;
-  --gold:#fbbf24; --plat:#22d3d1; --pall:#a78bfa; --slate:#47566b;
+  --silver:#e6ebf1; --navy:#0c1729; --cyan:#5ffbfb; --blue:#1d85f1;
+  --mist:#a9bbd3;
   --edge:clamp(20px,5vw,80px);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 18px/1.55 Archivo,system-ui,sans-serif;color:var(--navy);background:var(--silver)}
+body{font:400 18px/1.55 Archivo,system-ui,sans-serif;color:var(--silver);background:var(--navy);color-scheme:dark}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:4px}
 img{display:block}
 
-.top{padding:clamp(18px,2.4vw,30px) var(--edge) clamp(36px,5vw,72px)}
+.top{padding:clamp(18px,2.4vw,30px) var(--edge) clamp(12px,2vw,28px)}
 .nav{display:flex;justify-content:flex-end;gap:clamp(18px,2.4vw,36px);font-size:17px}
 .nav a{text-decoration:none;padding:8px 0}
 .nav a:hover{text-decoration:underline}
@@ -49,12 +49,9 @@ h2{font-size:clamp(38px,4.6vw,72px);font-weight:620;font-stretch:112%;letter-spa
 .get img{height:50px;width:auto}
 .get .badge{display:block;border-radius:9px}
 
-#livewire{--soft:#a9bbd3;background:var(--navy);min-height:min(880px,96vh);display:flex;align-items:center;padding:clamp(56px,7vw,110px) var(--edge)}
-#globe{position:absolute;right:-10vw;top:50%;transform:translateY(-50%);width:min(60vw,1080px);aspect-ratio:1;touch-action:pan-y}
+#livewire{--soft:var(--mist);background:var(--navy);min-height:max(min(880px,96vh),min(54vw,830px));display:flex;align-items:center;padding:clamp(56px,7vw,110px) var(--edge)}
+#globe{position:absolute;right:-10vw;top:50%;transform:translateY(-50%);width:min(60vw,920px);aspect-ratio:1;touch-action:pan-y}
 
-.bar{display:flex;color:#0b0b0b;font-size:16px;font-weight:560}
-.bar span{padding:14px 0 14px 14px;overflow:hidden;white-space:nowrap}
-.bar span:first-child{padding-left:var(--edge)}
 
 #crucible{--soft:#a3aaa7;background:#000;padding:clamp(56px,7vw,110px) var(--edge) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;align-items:center}
 #crucible .copy{padding-bottom:clamp(56px,7vw,110px)}
@@ -64,11 +61,10 @@ h2{font-size:clamp(38px,4.6vw,72px);font-weight:620;font-stretch:112%;letter-spa
 .company{padding:clamp(56px,7vw,110px) var(--edge) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw}
 .company h2{font-size:clamp(32px,3.5vw,54px)}
 dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:20px 24px;align-self:start;font-size:19px}
-dt{color:var(--slate)}
+dt{color:var(--mist)}
 address{font-style:normal}
-footer{padding:28px var(--edge) 34px;color:var(--slate);font-size:16px}
+footer{padding:28px var(--edge) 34px;color:var(--mist);font-size:16px}
 
-@media (max-width:1340px){.bar .s{font-size:0;padding-left:0;padding-right:0}}
 @media (max-width:1100px){
   #livewire{flex-direction:column;align-items:flex-start;min-height:0;padding-bottom:0}
   #globe{--w:min(124vw,860px);position:relative;right:auto;top:auto;transform:none;order:2;flex:none;align-self:center;width:var(--w);margin:20px 0 calc(var(--w)*-.4)}
@@ -77,8 +73,6 @@ footer{padding:28px var(--edge) 34px;color:var(--slate);font-size:16px}
 @media (max-width:820px){
   body{font-size:17px}
   .nav{justify-content:flex-start}
-  .bar{font-size:14px}
-  .bar span{padding:11px 0 11px 10px}
   #crucible{grid-template-columns:minmax(0,1fr)}
   #crucible .copy{padding-bottom:48px}
   .phone{height:480px;width:min(330px,100%)}
@@ -114,13 +108,6 @@ footer{padding:28px var(--edge) 34px;color:var(--slate);font-size:16px}
       </div>
     </div>
   </section>
-
-  <div class="bar" role="img" aria-label="Gold, silver, platinum and palladium, the four metals Crucible tracks">
-    <span style="flex:64.1;background:var(--gold)">Gold</span>
-    <span style="flex:24.6;background:#e2e8f0">Silver</span>
-    <span class="s" style="flex:6.7;background:var(--plat)">Platinum</span>
-    <span class="s" style="flex:6.700;background:var(--pall)">Palladium</span>
-  </div>
 
   <section class="app" id="crucible" aria-labelledby="cr">
     <div class="copy">
